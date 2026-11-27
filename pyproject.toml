@@ -1,0 +1,31 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "garmin-coach"
+version = "0.2.0"
+description = "Local MCP server and SQLite analytics engine connecting Garmin Connect history to AI assistants."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "garminconnect>=0.3.0",
+    "mcp>=2.0.0",
+    "pydantic>=2.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[project.scripts]
+garmin-coach-mcp = "garmin_coach.server:main"
+garmin-coach-setup = "garmin_coach.setup_cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/garmin_coach"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
